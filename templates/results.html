@@ -1,0 +1,55 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>判定結果 - HSコード一括判定</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .container {
+            max-width: 800px;
+        }
+        .table-responsive {
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">判定結果</h1>
+
+        {% if completed %}
+        <div class="card mb-4">
+            <div class="card-header">
+                判定完了
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for item in completed %}
+                <li class="list-group-item">{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if needs_info %}
+        <div class="card border-warning mb-4">
+            <div class="card-header bg-warning">
+                追加情報が必要です
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for item in needs_info %}
+                <li class="list-group-item">{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="mt-4">
+            <a href="/download" class="btn btn-success">Excelファイルをダウンロード</a>
+            <a href="/" class="btn btn-secondary">戻る</a>
+        </div>
+
+    </div>
+</body>
+</html>
